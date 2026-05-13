@@ -1,0 +1,19 @@
+name: Cofre Digital Deploy
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Build Docker
+        run: docker build -f docker/Dockerfile -t cofre-digital .
+
+      - name: Teste
+        run: echo "Deploy funcionando!"
